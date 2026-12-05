@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CC-Flash 底板</title>
+  <link rel="stylesheet" href="./assets/hana-card.css">
+  <link rel="stylesheet" href="./card.css">
+</head>
+<body>
+  <main class="cc-shell" data-hana-app-ui>
+    <header class="cc-head">
+      <div class="cc-head-main">
+        <p class="cc-kicker">CALIBRATION LAYER</p>
+        <h1 class="cc-title">CC-Flash</h1>
+        <p class="cc-sub" id="version-line">正在读取版本…</p>
+      </div>
+      <button class="cc-icon-btn" id="refresh" type="button" title="刷新" aria-label="刷新">↻</button>
+    </header>
+
+    <p class="banner" id="banner" role="status" hidden></p>
+
+    <nav class="cc-tabs" role="tablist" aria-label="CC-Flash 面板">
+      <button class="cc-tab active" type="button" role="tab" aria-selected="true" data-tab="create">角色创建</button>
+      <button class="cc-tab" type="button" role="tab" aria-selected="false" data-tab="manage">
+        角色管理 <span class="cc-tab-count" id="manage-count"></span>
+      </button>
+    </nav>
+
+    <section class="cc-panel" data-panel="create">
+      <form class="cc-form" id="create-form" autocomplete="off">
+        <div class="cc-field">
+          <span class="cc-label">底板</span>
+          <div class="cc-seg" id="preset-seg" role="tablist"></div>
+          <p class="cc-preset-desc" id="preset-desc"></p>
+        </div>
+
+        <label class="cc-field" for="new-name">
+          <span class="cc-label">名称</span>
+          <input class="cc-input" id="new-name" type="text" maxlength="60" placeholder="CC-Flash · 标准">
+        </label>
+
+        <label class="cc-check">
+          <input type="checkbox" id="new-skills" checked>
+          启用本机当前可见的全部技能
+        </label>
+
+        <div class="cc-field">
+          <span class="cc-label">模型</span>
+          <label class="cc-check">
+            <input type="checkbox" id="new-follow" checked>
+            跟随当前默认模型
+          </label>
+          <select class="cc-input" id="new-model" disabled></select>
+          <p class="cc-hint" id="model-hint"></p>
+        </div>
+
+        <p class="cc-summary" id="create-summary"></p>
+        <button class="cc-btn primary cc-wide" id="create-button" type="submit">创建并同步到 Hana</button>
+      </form>
+      <p class="cc-hint">技能、Yuan 和工具开关沿用底板默认值；创建后可在 Hana 助手界面继续调整这个角色。</p>
+    </section>
+
+    <section class="cc-panel" data-panel="manage" hidden>
+      <p class="cc-manage-hint">底板会随上游更新；套用时只替换带标记的底板段。需要额外要求时，直接在 Hana 助手界面改这个角色。</p>
+
+      <section class="cc-section">
+        <div class="cc-section-head">
+          <h2>CC-Flash 角色</h2>
+          <span class="cc-muted" id="calibrated-count"></span>
+        </div>
+        <div class="cc-agent-list" id="calibrated-agents"></div>
+      </section>
+
+      <section class="cc-section">
+        <div class="cc-section-head">
+          <h2>其他角色</h2>
+          <span class="cc-muted" id="other-count"></span>
+        </div>
+        <div class="cc-agent-list" id="other-agents"></div>
+      </section>
+
+      <section class="cc-section">
+        <div class="cc-section-head">
+          <h2>上游</h2>
+          <span class="cc-muted">跟随 xling001/dsh-gemini-ccflash</span>
+        </div>
+        <div class="cc-upstream" id="upstream"></div>
+      </section>
+    </section>
+
+    <footer class="cc-foot">
+      <span>只写带标记的校准段与补充段；每次写入先备份。</span>
+      <span class="cc-mono">v<span id="foot-version"></span></span>
+    </footer>
+  </main>
+
+  <dialog class="cc-dialog" id="diff-dialog">
+    <div class="cc-dialog-head">
+      <h2 id="diff-title">预览</h2>
+      <button class="cc-icon-btn" id="diff-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <p class="cc-muted" id="diff-meta"></p>
+    <pre class="cc-diff" id="diff-body"></pre>
+    <div class="cc-dialog-actions">
+      <button class="cc-btn ghost" id="diff-cancel" type="button">关闭</button>
+    </div>
+  </dialog>
+
+  <dialog class="cc-dialog cc-confirm" id="confirm-dialog">
+    <div class="cc-dialog-head">
+      <h2 id="confirm-title">确认</h2>
+    </div>
+    <p class="cc-confirm-text" id="confirm-text"></p>
+    <div class="cc-dialog-actions">
+      <button class="cc-btn ghost" id="confirm-cancel" type="button">取消</button>
+      <button class="cc-btn danger" id="confirm-accept" type="button">确认</button>
+    </div>
+  </dialog>
+
+  <dialog class="cc-dialog" id="preset-dialog">
+    <div class="cc-dialog-head">
+      <h2 id="preset-title">套用底板</h2>
+      <button class="cc-icon-btn" id="preset-close" type="button" aria-label="关闭">×</button>
+    </div>
+    <p class="cc-muted" id="preset-meta"></p>
+
+    <div class="cc-apply-block">
+      <span class="cc-label">套用方式</span>
+      <div class="cc-mode-grid" id="apply-modes" role="radiogroup" aria-label="套用方式">
+        <label class="cc-mode-option">
+          <input type="radio" name="apply-mode" value="overlay" checked>
+          <span>
+            <strong>补充</strong>
+            <small>保留原提示词，在后面追加底板。</small>
+          </span>
+        </label>
+        <label class="cc-mode-option">
+          <input type="radio" name="apply-mode" value="replace">
+          <span>
+            <strong>覆盖</strong>
+            <small>用底板替换原提示词。</small>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="cc-apply-block">
+      <span class="cc-label">底板</span>
+      <div class="cc-preset-choices" id="preset-choices"></div>
+    </div>
+
+    <div class="cc-dialog-actions">
+      <button class="cc-btn ghost" id="preset-cancel" type="button">取消</button>
+      <button class="cc-btn primary" id="preset-apply" type="button">套用</button>
+    </div>
+  </dialog>
+
+  <div class="cc-toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="./card.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "manifestVersion": 2,
+  "id": "ccflash-manager",
+  "name": "CC-Flash 底板",
+  "version": "0.0.1",
+  "description": "CC-Flash 校准底板：创建标准/PTC/轻量角色，按补充或覆盖方式套用底板，并自动跟随上游更新。",
+  "entry": "index.js",
+  "icon": "assets/icon.svg",
+  "minAppVersion": "1.5.118-beta",
+  "capabilities": [
+    "app/network.fetch",
+    "app/agents.read",
+    "app/agents.manage",
+    "app/process.spawn"
+  ],
+  "network": {
+    "allowedHosts": [
+      "127.0.0.1",
+      "localhost",
+      "api.github.com",
+      "raw.githubusercontent.com",
+      "github.com"
+    ],
+    "methods": ["GET", "POST", "PUT", "DELETE"],
+    "allowLocalhost": true,
+    "defaultTimeoutMs": 30000,
+    "maxResponseBytes": 16777216
+  },
+  "contributes": {
+    "cards": [
+      {
+        "id": "main",
+        "title": "CC-Flash 底板",
+    "description": "创建角色、按补充或覆盖方式套用底板，自动跟随上游",
+        "route": "/card.html",
+        "face": { "image": "assets/cover-v4.svg" },
+        "cardForm": "framed",
+        "titleMode": "auto",
+        "detached": { "route": "/card.html" },
+        "detachedDefaultSize": { "width": 400, "height": 760 }
+      }
+    ]
+  }
+}

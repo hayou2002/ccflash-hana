@@ -1,0 +1,11 @@
+{
+  "id": "ptc",
+  "displayName": "CC-Flash · PTC",
+  "agentId": "ccflash-ptc",
+  "yuan": "hanako",
+  "description": "程序化工具调用底板：用 codemode 批量读取、并行检查和脚本过滤，适合多文件排查与长链路开发。",
+  "toolsDisabled": ["workflow"],
+  "toolCallMode": "full",
+  "promptVersion": "0.0.1",
+  "extends": "standard"
+}

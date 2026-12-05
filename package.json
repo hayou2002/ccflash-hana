@@ -1,0 +1,18 @@
+{
+  "name": "ccflash-hana",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "CC-Flash calibration presets for Hana, plus a management app and CLI.",
+  "scripts": {
+    "check": "node scripts/check-app.mjs",
+    "test": "node --test test/engine.test.mjs",
+    "cards": "node scripts/build-cards.mjs",
+    "status": "node scripts/ccflash.mjs status",
+    "upstream": "node scripts/ccflash.mjs upstream check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

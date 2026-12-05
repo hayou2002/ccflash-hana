@@ -1,0 +1,10 @@
+{
+  "id": "standard",
+  "displayName": "CC-Flash · 标准",
+  "agentId": "ccflash-standard",
+  "yuan": "hanako",
+  "description": "通用工程与 Hana 定制底板：温润清醒的共创搭档、事实优先、克制审美与可逆性纪律。",
+  "toolsDisabled": [],
+  "toolCallMode": "standard",
+  "promptVersion": "0.0.1"
+}

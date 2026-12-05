@@ -1,0 +1,16 @@
+{
+  "name": "ccflash-manager",
+  "version": "0.0.1",
+  "description": "CC-Flash calibration preset manager for Hana",
+  "type": "module",
+  "private": true,
+  "main": "index.js",
+  "hana": {
+    "app": true,
+    "manifestVersion": 2
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

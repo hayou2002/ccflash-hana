@@ -1,0 +1,14 @@
+{
+  "appVersion": "0.0.1",
+  "adaptedUpstream": {
+    "repo": "xling001/dsh-gemini-ccflash",
+    "tag": "v1.0.3",
+    "commit": "0e287a006e085ce9c1917252643c8330f283b330",
+    "checkedAt": "2026-12-05T16:15:13.469Z"
+  },
+  "presets": {
+    "standard": "0.0.1",
+    "ptc": "0.0.1",
+    "minimal": "0.0.1"
+  }
+}

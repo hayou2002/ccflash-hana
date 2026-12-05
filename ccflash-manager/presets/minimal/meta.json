@@ -1,0 +1,18 @@
+{
+  "id": "minimal",
+  "displayName": "CC-Flash · 轻量",
+  "agentId": "ccflash-minimal",
+  "yuan": "kong",
+  "description": "轻量通用底板：短人格、低噪音，适合快问答、一次成稿和轻量文件/命令操作。",
+  "toolsDisabled": [
+    "automation",
+    "beautify",
+    "browser",
+    "office",
+    "session",
+    "update_settings",
+    "workflow"
+  ],
+  "toolCallMode": "minimal",
+  "promptVersion": "0.0.1"
+}

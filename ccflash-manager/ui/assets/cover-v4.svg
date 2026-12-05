@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" width="420" height="560">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f3e9"/>
+      <stop offset="1" stop-color="#ebe2d2"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2b352e" opacity=".10"/>
+    </pattern>
+  </defs>
+
+  <rect width="420" height="560" fill="url(#paper)"/>
+  <rect width="420" height="560" fill="url(#dots)"/>
+
+  <text x="36" y="52" fill="#3d7a5e" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="10" font-weight="600" letter-spacing="2.8">CALIBRATION LAYER</text>
+  <text x="36" y="102" fill="#202b24" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="700" letter-spacing="1">CC-FLASH</text>
+  <text x="38" y="132" fill="#6f6a5f" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" letter-spacing="1">标准 · 轻量</text>
+
+  <rect x="36" y="164" width="348" height="250" rx="26" fill="#202b24"/>
+  <rect x="36.5" y="164.5" width="347" height="249" rx="25.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+
+  <g stroke-linecap="round">
+    <line x1="64" y1="214" x2="356" y2="214" stroke="#f3ede2" stroke-opacity=".22" stroke-width="5"/>
+    <line x1="64" y1="214" x2="260" y2="214" stroke="#3d8a5f" stroke-width="5"/>
+    <circle cx="260" cy="214" r="9" fill="#f8f3e9" stroke="#3d8a5f" stroke-width="4"/>
+
+    <line x1="64" y1="278" x2="356" y2="278" stroke="#f3ede2" stroke-opacity=".22" stroke-width="5"/>
+    <line x1="64" y1="278" x2="160" y2="278" stroke="#e9dfcf" stroke-width="5"/>
+    <circle cx="160" cy="278" r="9" fill="#f8f3e9" stroke="#e9dfcf" stroke-width="4"/>
+
+    <line x1="64" y1="342" x2="356" y2="342" stroke="#f3ede2" stroke-opacity=".22" stroke-width="5"/>
+    <line x1="64" y1="342" x2="300" y2="342" stroke="#8fa294" stroke-width="5"/>
+    <circle cx="300" cy="342" r="9" fill="#f8f3e9" stroke="#8fa294" stroke-width="4"/>
+  </g>
+
+  <text x="64" y="392" fill="#f3ede2" opacity=".58" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="9" letter-spacing="2">TRUST · FACTS · REVERSIBLE</text>
+
+  <line x1="36" y1="448" x2="384" y2="448" stroke="#cfc4b2" stroke-width="1.5"/>
+  <text x="36" y="482" fill="#202b24" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600" letter-spacing="1">温润 · 清醒 · 可逆</text>
+  <text x="36" y="508" fill="#8a8375" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="9" letter-spacing="1.8">FOR HANA · E-ZONE PANEL</text>
+  <rect x="356" y="468" width="14" height="14" rx="4" fill="#3d7a5e"/>
+</svg>
