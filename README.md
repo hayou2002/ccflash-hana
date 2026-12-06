@@ -1,7 +1,11 @@
 # CC-Flash for Hana
 
-把 [`xling001/dsh-gemini-ccflash`](https://github.com/xling001/dsh-gemini-ccflash) 的「校准层」思路移植到 Hana：
-用三套轻量底板给角色补上稳定的工作纪律、事实优先和可逆性，而不改动 Hana 内核。
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="CC-Flash for Hana：把 Gemini 的审美与工程品味做成校准层，同一模型在 UI、代码和表达上换一种气质">
+</p>
+
+把 [`xling001/dsh-gemini-ccflash`](https://github.com/xling001/dsh-gemini-ccflash) 的「校准层」**尽量原样**搬进 Hana：
+上游不是一套工具配置，而是一份按 Gemini 的审美与工程品味写成的提示词——它约束模型的判断、审美和工程习惯。Hana 只负责把这层品味接进双槽位，不改内核。
 
 ## 包含什么
 
@@ -12,14 +16,16 @@
 - **上游自动更新**：面板「检查并更新」会抓取上游最新 `agent.cordis.yml`，提取 `persona.prefix` / `persona.suffix`，生成完整底板并覆盖本地旧规则；随后自动重放所有带标记的角色。补充过的角色保留上半部分原提示词，删掉旧底板段后追加新段；覆盖过的角色直接换新。GitHub 网络失败时，后台自动用本地 `upstream-base.json` 兜底：覆盖层缺失或损坏才重建并显示「网络不可用 · 本地基线」，本来有效时只在本次提示，不改变面板状态。
 - **CLI**：没有界面时用 `node scripts/ccflash.mjs ...` 完成同一套操作。
 
-## 和上游作者的对应
+## 特色：把 Gemini 的品味做成一层可移植的校准层
 
-- **三套底板 + 二次定制**：标准、PTC、轻量都是纯声明文本；面板里的「补充」就是在上游底板后追加自己的领域规则，属于二次定制。
-- **工具面裁剪**：标准保留完整工具面；PTC 关闭 `workflow`；轻量关闭自动化、浏览器、办公、会话、设置和工作流等重工具。
-- **`complete: false` + 双槽位**：Hana 自己注入系统提示；本项目用 `identity.md` 放顶层人格，用 `AGENTS.md` 尾部放运行纪律，不硬改 Hana 内核。
-- **不做工具 shadow、保住结果落盘**：App 不碰 Hana 的工具对象；压缩、结果裁剪和平台 shell 交给 Hana 原生。
-- **PTC 审批超时**：Hana `codemode` 默认 60 秒、最长 120 秒，不照搬上游 600 秒；交互式工具直接调用，长任务拆成多个脚本并先落盘中间结果。
-- **32K–1M 窗口兼容**：不硬编码窗口大小或压缩参数，交给 Hana 原生压缩。
+上游的核心不是工具配置，而是一份用 Gemini 的审美与工程品味写成的提示词：审美上要清晰的层级、克制的配色与字体、足够的留白，明确避开紫色渐变、均匀卡片网格和机械三段式；工程上要改根因、少抽象、先证据后结论；表达上先给结论，不绕弯。
+
+这层品味被压成 `persona.prefix` / `persona.suffix`，再套到不同模型上：换的是模型，不换的是判断和气质。搬进 Hana 时，只换承载方式：
+
+- **内容层照搬上游**：同步时抓取上游最新 `agent.cordis.yml`，以 `persona.prefix` / `persona.suffix` 原文为主体，不逐字机翻，也不另起一套提示词；安装包自带中文基线保证首次可用，断网时回退本地 `upstream-base.json`。
+- **双槽位承载**：`prefix` 落进 `identity.md` 放顶层人格与审美/工程价值观，`suffix` 落进 `AGENTS.md` 放尾部运行纪律、工具习惯和红线；`complete: false`，Hana 自己的系统提示、工具对象和压缩链路不动，不做工具 shadow。
+- **三套底板对应上游三档**：标准保留完整工具面；PTC 用 Hana `codemode` 承接 `run_code` 纪律并关闭 `workflow`；轻量关闭自动化、浏览器、办公等重工具。
+- **差异写明白**：PTC 审批超时按 Hana 的 60/120 秒处理，不照搬上游 600 秒；`cordis` / `dsh-doc` 等 DSH 专属规则会被清洗；32K–1M 窗口交给 Hana 原生压缩。逐项见 `docs/上游机制对照.md`。
 
 ## 怎么用
 
